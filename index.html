@@ -1,0 +1,134 @@
+<html>
+<head>
+<title>Min finder app</title>
+<style>
+*{
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg, #e3f2fd, #ffffff);
+    min-height: 100vh;
+    text-align: center;
+}
+
+h1{
+    font-size: 48px;
+    color: #0d47a1;
+    margin-bottom: 20px;
+}
+
+form{
+    background: white;
+    width: 45%;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
+    margin:auto;
+}
+
+input[type=number]{
+    width: 80%;
+    padding: 15px;
+    font-size: 22px;
+    border-radius: 12px;
+    border: 2px solid #bbdefb;
+    outline: none; 
+    text-align:center;
+}
+
+input[type=number]:focus{
+    border-color: #1976d2;
+}
+
+.btn{
+    width: 25%;
+    padding: 12px;
+    margin: 15px;
+    font-size: 22px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(45deg, #1976d2, #42a5f5);
+    color: white;
+    transition: 0.3s;
+}
+
+.btn:hover{
+    transform: scale(1.05);
+    box-shadow: 0px 6px 15px rgba(25,118,210,0.4);
+}
+
+h2{
+    margin-top: 30px;
+    font-size: 36px;
+    color: #1b5e20;
+}
+</style>
+</head>
+<body>
+<br/>
+<h1>Min Finder App</h1>
+
+<br/>
+<form onsubmit="check(event)">
+  <input type="number" step="any" id="num1" placeholder="Enter First number"/>
+  <br/><br/>
+  <input type="number" step="any" id="num2" placeholder="Enter Second number"/>
+  <br/><br/>
+  <input type="submit" value="M1" class="btn"/>
+  <input type="submit" value="M2" class="btn"/>
+  <input type="submit" value="M3" class="btn"/>
+</form>
+
+<h2 id="msg"></h2>
+
+<script>
+function check(event) {
+  event.preventDefault();
+
+  let num1 = document.getElementById("num1");
+let num2 = document.getElementById("num2");
+
+  let msg = document.getElementById("msg");
+  let action = document.activeElement.value;
+
+  if(num1.value==="") {
+    alert("please enter integer");
+    msg.innerHTML="";
+    num1.focus();
+    return;
+  }
+ if(num2.value==="") {
+    alert("please enter integer");
+    msg.innerHTML="";
+    num2.focus();
+    return;
+  }
+
+
+
+  let n1 = parseFloat(num1.value);
+  let n2 = parseFloat(num2.value);
+
+  if(action==="M1") {
+	let res=n1<n2?n1:n2;   
+
+      msg.innerHTML="M1 -->" +res;
+}
+  else if(action==="M2") {
+       if(n1<n2)
+		msg.innerHTML="M2--> " +n1;
+else
+		msg.innerHTML="M2--> " +n2;
+
+  }
+  else if(action==="M3") {
+let res=Math.min(n1,n2);    
+msg.innerHTML ="M3-->"+res;
+  }
+}
+</script>
+</body>
+</html>
